@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AI Prompt Gallery</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div class="login-container" id="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Admin Access</h2>
+                <p>AI Prompt Gallery Management</p>
+            </div>
+            
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="login-btn" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login to Admin Panel</span>
+                </button>
+            </form>
+            
+            <div class="back-to-gallery">
+                <a href="/">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Gallery
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="admin-dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-nav">
+                <div class="admin-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Dashboard</span>
+                </div>
+                <div class="admin-actions">
+                    <div class="connection-status">
+                        <i class="fas fa-circle" id="admin-connection-status"></i>
+                        <span id="admin-connection-text">Connecting...</span>
+                    </div>
+                    <a href="/" class="view-gallery-btn">
+                        <i class="fas fa-eye"></i>
+                        View Gallery
+                    </a>
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="admin-menu">
+                    <div class="menu-item active" data-section="add-prompt">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New Prompt</span>
+                    </div>
+                    <div class="menu-item" data-section="manage-prompts">
+                        <i class="fas fa-list"></i>
+                        <span>Manage Prompts</span>
+                    </div>
+                    <div class="menu-item" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-content">
+                <!-- Add New Prompt Section -->
+                <section class="admin-section active" id="add-prompt">
+                    <div class="section-header">
+                        <h3>Add New Prompt</h3>
+                        <p>Add a new AI-generated image with its prompt to the gallery</p>
+                    </div>
+                    
+                    <form class="add-prompt-form" id="add-prompt-form">
+                        <div class="form-group">
+                            <label for="image-url">Image URL *</label>
+                            <input type="url" id="image-url" name="image_url" required 
+                                   placeholder="https://example.com/image.jpg">
+                            <small>Enter the URL of the AI-generated image from an external hosting service</small>
+                            <div class="url-validation" id="url-validation"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prompt-text">Prompt Text *</label>
+                            <textarea id="prompt-text" name="prompt_text" required rows="4" 
+                                      placeholder="Professional portrait of a confident business person in modern office setting, wearing elegant navy suit, crisp lighting, contemporary corporate atmosphere"></textarea>
+                            <small>Enter the AI prompt used to generate this image (minimum 10 characters)</small>
+                            <div class="char-count">
+                                <span id="char-count">0</span> characters
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Women">Women</option>
+                                <option value="Men">Men</option>
+                                <option value="Couple">Couple</option>
+                                <option value="Kids">Kids</option>
+                                <option value="Animals">Animals</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="preview-btn" id="preview-btn">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </button>
+                            <button type="submit" class="submit-btn" id="add-submit-btn">
+                                <i class="fas fa-plus"></i>
+                                <span>Add Prompt</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="preview-container" id="preview-container" style="display: none;">
+                        <h4>Preview</h4>
+                        <div class="prompt-card preview-card" id="preview-card">
+                            <!-- Preview will be inserted here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manage Prompts Section -->
+                <section class="admin-section" id="manage-prompts">
+                    <div class="section-header">
+                        <h3>Manage Prompts</h3>
+                        <p>View, edit, and delete existing prompts</p>
+                    </div>
+                    
+                    <div class="prompts-table-container">
+                        <div class="table-filters">
+                            <select id="filter-category">
+                                <option value="">All Categories</option>
+                                <option value="Women">Women</option>
+                                <option value="Men">Men</option>
+                                <option value="Couple">Couple</option>
+                                <option value="Kids">Kids</option>
+                                <option value="Animals">Animals</option>
+                            </select>
+                            <div class="search-box">
+                                <input type="text" id="search-prompts" placeholder="Search prompts...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <button class="refresh-btn" id="refresh-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh
+                            </button>
+                        </div>
+                        
+                        <div class="prompts-table" id="prompts-table">
+                            <!-- Table will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section class="admin-section" id="analytics">
+                    <div class="section-header">
+                        <h3>Analytics</h3>
+                        <p>Overview of your prompt gallery</p>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <div class="analytics-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="analytics-info">
+                                <h4 id="total-prompts">0</h4>
+                                <p>Total Prompts</p>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="analytics-info">
+                                <h4 id="recent-prompts">0</h4>
+                                <p>Added Today</p>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="analytics-info">
+                                <h4 id="weekly-prompts">0</h4>
+                                <p>Added This Week</p>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="analytics-info">
+                                <h4 id="popular-category">-</h4>
+                                <p>Most Popular Category</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-breakdown">
+                        <h4>Category Breakdown</h4>
+                        <div class="category-stats" id="category-stats">
+                            <!-- Category stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Edit Prompt</h4>
+                <button class="close-modal" id="close-edit-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="edit-prompt-form" id="edit-prompt-form">
+                <input type="hidden" id="edit-prompt-id">
+                <div class="form-group">
+                    <label for="edit-image-url">Image URL *</label>
+                    <input type="url" id="edit-image-url" name="image_url" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-prompt-text">Prompt Text *</label>
+                    <textarea id="edit-prompt-text" name="prompt_text" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-category">Category *</label>
+                    <select id="edit-category" name="category" required>
+                        <option value="Women">Women</option>
+                        <option value="Men">Men</option>
+                        <option value="Couple">Couple</option>
+                        <option value="Kids">Kids</option>
+                        <option value="Animals">Animals</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancel-edit-btn">Cancel</button>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i>
+                        Update Prompt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Action completed successfully!</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ai-gallery",
+  "script": "server.js",
+  "instances": 1,
+  "exec_mode": "cluster",
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": 3000
+  },
+  "log_date_format": "YYYY-MM-DD HH:mm:ss Z",
+  "error_file": "/var/log/ai-gallery-error.log",
+  "out_file": "/var/log/ai-gallery-access.log",
+  "log_file": "/var/log/ai-gallery-combined.log",
+  "time": true,
+  "watch": false,
+  "max_restarts": 10,
+  "min_uptime": "10s",
+  "max_memory_restart": "1G"
+}

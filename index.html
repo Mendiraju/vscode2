@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-sparkles"></i>
+                <div class="logo-text">
+                    <span class="logo-title">AI Prompt</span>
+                    <span class="logo-subtitle">Gallery</span>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="stats">
+                    <i class="fas fa-trending-up"></i>
+                    <span id="prompts-count">Loading...</span>
+                </div>
+                <div class="live-updates">
+                    <span>Live Updates</span>
+                    <div class="live-indicator" id="connection-status"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <button class="category-btn active" data-category="all">
+                <span>All Prompts</span>
+                <span class="count" id="count-all">0</span>
+            </button>
+            <button class="category-btn" data-category="Women">
+                <span>Women</span>
+                <span class="count" id="count-women">0</span>
+            </button>
+            <button class="category-btn" data-category="Men">
+                <span>Men</span>
+                <span class="count" id="count-men">0</span>
+            </button>
+            <button class="category-btn" data-category="Couple">
+                <span>Couples</span>
+                <span class="count" id="count-couple">0</span>
+            </button>
+            <button class="category-btn" data-category="Kids">
+                <span>Kids</span>
+                <span class="count" id="count-kids">0</span>
+            </button>
+            <button class="category-btn" data-category="Animals">
+                <span>Animals</span>
+                <span class="count" id="count-animals">0</span>
+            </button>
+        </div>
+
+        <!-- Results Info -->
+        <div class="showing-results">
+            <span id="showing-text">Loading prompts...</span>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery" id="gallery">
+            <!-- Loading state -->
+            <div class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading amazing AI prompts...</p>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <i class="fas fa-images"></i>
+            <h3>No prompts found</h3>
+            <p>Try selecting a different category or check back later for new prompts.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Powerful Features</h4>
+                    <p>Everything you need to browse and copy AI prompts efficiently</p>
+                </div>
+                <div class="footer-features">
+                    <div class="feature">
+                        <i class="fas fa-copy"></i>
+                        <div>
+                            <h5>One-Click Copy</h5>
+                            <p>Instantly copy any AI prompt to your clipboard with a single click</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-filter"></i>
+                        <div>
+                            <h5>Smart Filtering</h5>
+                            <p>Browse prompts by categories: Women, Men, Couples, Kids, Animals</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-sync-alt"></i>
+                        <div>
+                            <h5>Real-time Updates</h5>
+                            <p>Gallery updates instantly when new prompts are added</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Prompt copied to clipboard!</span>
+    </div>
+
+    <!-- Admin Access Button -->
+    <a href="/admin" class="admin-access" title="Admin Panel">
+        <i class="fas fa-cog"></i>
+    </a>
+
+    <!-- Connection Status Modal -->
+    <div class="modal" id="connection-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Connection Status</h4>
+            </div>
+            <div class="modal-body">
+                <div class="connection-info">
+                    <i class="fas fa-wifi" id="connection-icon"></i>
+                    <p id="connection-message">Connecting to server...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
